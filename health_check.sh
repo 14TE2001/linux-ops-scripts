@@ -15,6 +15,6 @@ echo "--- Top 5 cpu processes ---"
 ps aux --sort=-%cpu | head -6
 
 usage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
-if [ "$usage" -gt 3 ]; then
+if [ "$usage" -gt 80 ]; then
   echo "WARNING: Disk usage is ${usage}%"
 fi
